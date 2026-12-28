@@ -22,8 +22,8 @@
  * @copyright   2026 Valery Fremaux (www.activeprolearn.com)
  * @license     https://www.gnu.org/copyleft/gpl.html GNU Public License
  */
-
 namespace local_aplplot;
+
 defined('MOODLE_INTERNAL') || die();
 
 use coding_exception;
@@ -39,7 +39,6 @@ use renderable;
  * @license     https://www.gnu.org/copyleft/gpl.html GNU Public License
  */
 trait chart_base_trait {
-
     public function add_options(array $options) {
         foreach ($options as $opt => $value) {
             $this->options[$opt] = $value;
