@@ -23,6 +23,10 @@
  * @license     https://www.gnu.org/copyleft/gpl.html GNU Public License
  */
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 $string['configdonutrenderercolors_desc'] = 'Donner une liste de couleurs HTML séparée par des virgules.';
 $string['configgooglemapsapikey'] = 'Clef d\'API Google Maps';
 $string['configgooglemapsapikey_desc'] = 'Google Maps n\'est plus un service gratuit. Vous devez sourcrire un contrat de sevice de données applicatives pour utiliser les cartes Google.';

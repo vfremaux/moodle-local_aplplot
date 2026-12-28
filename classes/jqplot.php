@@ -22,6 +22,7 @@
  * @copyright   2015 Valery Fremaux (www.activeprolearn.com)
  * @license     https://www.gnu.org/copyleft/gpl.html GNU Public License
  */
+
 namespace local_aplplot;
 
 // phpcs:disable moodle.Commenting.ValidTags.Invalid

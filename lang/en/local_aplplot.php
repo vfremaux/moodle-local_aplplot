@@ -23,6 +23,10 @@
  * @license     https://www.gnu.org/copyleft/gpl.html GNU Public License
  */
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 $string['completionpercent'] = 'Completion: {$a}%';
 $string['configdonutrenderercolors'] = 'JQPlot simple donut colors';
 $string['configdonutrenderercolors_desc'] = 'Give an HTML color codes list, coma separated.';
