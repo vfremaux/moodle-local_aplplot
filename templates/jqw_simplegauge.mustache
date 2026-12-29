@@ -24,12 +24,12 @@
     {
         "name": "mygauge",
         "title": "My gauge",
-        "subtitle": null,
+        "subtitle": "",
         "width": "450",
         "height": "80",
         "top": "0",
         "left": "0",
-        "datalist": "10,45,100",
+        "datalist": "10, 45, 100",
         "max": 100,
         "animation": 3
     }
@@ -41,7 +41,8 @@
 </div>
 <!-- /local_aplplot/jqw_simplegauge -->
 {{#js}}
-$(document).ready(function () {
+/* global $ */
+$(document).ready(function() {
     $('#{{name}}').jqxBarGauge({
         colorScheme: "scheme02",
         width: {{width}},
@@ -56,7 +57,7 @@ $(document).ready(function () {
         max: {{max}},
         tooltip: {
             visible: true,
-            formatFunction: function (value) {
+            formatFunction: function(value) {
                 var realVal = parseInt(value);
                 return (realVal);
             },

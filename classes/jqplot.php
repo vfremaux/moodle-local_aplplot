@@ -235,7 +235,7 @@ class jqplot {
 
         $title = addslashes($title);
         $template->title = str_replace("'", "\\'", $title);
-        $template->rawline = self::labelled_rawline($data, 'data_'.$htmlid);
+        $template->rawline = self::labelled_rawline($data, 'data'.$htmlid);
 
         $plotid++;
 
@@ -303,8 +303,6 @@ class jqplot {
         $template->xunit = $options['xunit'] ?? '\\%';
         $template->xlabel = $options['xlabel'] ?? '';
         $template->seriename = $options['seriename'] ?? '';
-
-        $template = new StdClass();
         $template->htmlid = $htmlid;
         $template->plotid = $plotid;
         $template->options = $options;

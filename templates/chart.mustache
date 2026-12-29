@@ -48,7 +48,8 @@ require([
     'local_aplplot/chart_builder',
     'local_aplplot/chart_output_chartjs',
     'core/chart_output_htmltable',
-], function($, Builder, Output, OutputTable) {
+    'core/notification',
+], function($, Builder, Output, OutputTable, Notification) {
     var data = {{{chartdata}}},
         localuniqid = "{{localuniqid}}",
         chartArea = $('#chart-area-' + localuniqid),
@@ -58,7 +59,8 @@ require([
     Builder.make(data).then(function(ChartInst) {
         new Output(chartImage, ChartInst);
         new OutputTable(chartTable, ChartInst);
-    });
+        return ChartInst;
+    }).catch(Notification.exception);
 
     chartLink.on('click', function(e) {
         e.preventDefault();
