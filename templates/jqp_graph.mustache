@@ -15,33 +15,35 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_aplplot/jqxgraph
+    @template local_aplplot/jqp_graph
 
     A Generic graph.
 
     Example context (json):
     {
-        "htmlid": "453215",
+        "htmlid": "graph453215",
         "plotid": "1",
         "width": 800,
         "height": 450,
         "addstyle": "",
-        "hasticks": true,
-        "ticksvalues": "1,2,3,4,5",
-        "varsetlist": ""
+        "hasticks": false,
+        "ticksvalues": "",
+        "varsetlist": "[[1, 5, 9]]",
+        "jsongraph": "{\"title\": \"Graph title\"}"
     }
 }}
 <!-- local_aplplot/jqp_graph has_js-->
 <div id="{{htmlid}}" style="{{{addstyle}}};width:{{width}}px;height:{{height}}px;margin-left:auto;margin-right:auto"></div>
 <!-- /local_aplplot/jqp_graph has_js-->
 {{#js}}
-$(document).ready(function () {
+/* global $ */
+$(document).ready(function() {
 
     {{#hasticks}}
-    var ticks = [{{ticksvalues}}];
+    var ticks = ['{{{ticksvalues}}}'];
     {{/hasticks}}
 
-    plot{{plotid}} = $.jqplot(
+    window.plot{{plotid}} = $.jqplot(
         '{{htmlid}}',
         {{{varsetlist}}},
         {{{jsongraph}}}

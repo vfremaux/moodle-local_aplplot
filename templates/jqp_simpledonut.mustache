@@ -19,16 +19,17 @@
 
     Example context (json):
     {
-        "htmlid": "453215",
+        "htmlid": "donut453215",
         "class": "usage-donut",
         "htmlstyle": "",
-        "jsondata": "{}",
+        "jsondata": "[['Used', 40], ['Free', 60]]",
         "plotid": "1",
-        "thickness": "1",
+        "plotattrs": "",
+        "thickness": "10",
         "diameter": "80",
-        "customcolors": null,
-        "shadowalpha": false,
-        "legendlocation": "S"
+        "customcolors": "'#00a0e0', '#e0e0e0'",
+        "shadowalpha": "0",
+        "legendlocation": "s"
     }
 }}
 <!-- local_aplplot/jqp_simpledonut has_js-->
@@ -36,7 +37,8 @@
 <!-- /local_aplplot/jqp_simpledonut -->
 
 {{#js}}
-$(document).ready(function () {
+/* global $ */
+$(document).ready(function() {
 
     var data{{htmlid}} = {{{jsondata}}};
 
@@ -44,10 +46,10 @@ $(document).ready(function () {
         {{{plotattrs}}}
         seriesDefaults: {
 
-            // make this a donut chart.
-            renderer:$.jqplot.DonutRenderer,
+            // Make this a donut chart.
+            renderer: $.jqplot.DonutRenderer,
 
-            rendererOptions:{
+            rendererOptions: {
                 // Donut's can be cut into slices like pies.
                 sliceMargin: 3,
                 // Pies and donuts can start at any arbitrary angle.
@@ -63,16 +65,17 @@ $(document).ready(function () {
                 {{/customcolors}}
                 showDataLabels: true,
                 dataLabelNudge: 30,
-                // By default, data labels show the percentage of the donut/pie.
-                // You can show the data 'value' or data 'label' instead.
-                // dataLabels: 'label',
-                // "totalLabel=true" uses the centre of the donut for the total amount
+                /*
+                 * By default, data labels show the percentage of the donut/pie.
+                 * You can show the data 'value' or data 'label' instead.
+                 * "totalLabel=true" uses the centre of the donut for the total amount.
+                 */
                 totalLabel: false,
                 shadowAlpha: {{{shadowalpha}}}
             }
         },
         legend: {
-            show:true,
+            show: true,
             location: '{{legendlocation}}'
         },
         cursor: {
@@ -89,6 +92,6 @@ $(document).ready(function () {
         },
     };
 
-    var plot{{plotid}} = $.jqplot('{{htmlid}}', [data{{htmlid}}], plotconfig{{plotid}});
+    window.plot{{plotid}} = $.jqplot('{{htmlid}}', [data{{htmlid}}], plotconfig{{plotid}});
 });
 {{/js}}

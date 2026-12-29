@@ -66,9 +66,11 @@ class jqplot {
         }
         // Load all jqplot scripts as traditional (non-AMD) <script> tags.
         $PAGE->requires->jquery_plugin('jqplot', 'local_aplplot');
-        // Enable jqplot's built-in plugin auto-discovery.  This inline code
-        // is output AFTER the jquery_plugin() <script> tags, so $.jqplot is
-        // already attached to jQuery when this line runs.
+        /*
+         * Enable jqplot's built-in plugin auto-discovery.  This inline code
+         * is output AFTER the jquery_plugin() <script> tags, so $.jqplot is
+         * already attached to jQuery when this line runs.
+         */
         $PAGE->requires->js_init_code('$.jqplot.config.enablePlugins = true;', false);
         $jqplotloaded = true;
     }
@@ -83,6 +85,7 @@ class jqplot {
      */
     public static function timeline(&$data, $curveix) {
         $str = "line{$curveix} = ";
+        $points = [];
 
         foreach ($data as $datum) {
             if (!isset($datum[$curveix])) {
@@ -103,7 +106,6 @@ class jqplot {
      * @param int $varname the name of the generated JS variable.
      */
     public static function rawline(&$data, $varname) {
-
         if (empty($data)) {
             return;
         }
@@ -301,8 +303,6 @@ class jqplot {
         $template->xunit = $options['xunit'] ?? '\\%';
         $template->xlabel = $options['xlabel'] ?? '';
         $template->seriename = $options['seriename'] ?? '';
-
-        $template = new StdClass();
         $template->htmlid = $htmlid;
         $template->plotid = $plotid;
         $template->options = $options;
@@ -334,11 +334,17 @@ class jqplot {
         global $plotid;
         global $OUTPUT;
 
+        if (empty($data[0])) {
+            // JQPlot cannot draw a graph without any data.
+            return '';
+        }
+
         $htmlid = $htmlid.'_'.$plotid;
-        $str = '';
+        $plotid++;
 
         $template = new StdClass();
         $template->htmlid = $htmlid;
+        $template->plotid = $plotid;
 
         $template->width = $options['width'] ?? 800;
         $template->height = $options['height'] ?? 350;
@@ -349,20 +355,21 @@ class jqplot {
         $varset = [];
         $num = count($data) - 1;
         $xcount = count($xserie);
+        $curves = '';
         for ($i = 1; $i <= $num; $i++) {
             // Process a single serie.
             $yserie = $data[$i];
             $curvedata = [];
             for ($j = 0; $j < $xcount; $j++) {
                 $curvedata[$j][0] = $xserie[$j];
-                $curvedata[$j][1] = $yserie[$j];
+                $curvedata[$j][$i] = $yserie[$j];
             }
-            // $curvedata only ever has date at column 0 and value at column 1,
-            // regardless of $i, since it is rebuilt fresh for each serie.
-            $str .= self::timeline($curvedata, 1);
-            $str .= "\n";
+            // The serie index is both the value column and the suffix of the JS variable (line1, line2...).
+            $curves .= self::timeline($curvedata, $i);
+            $curves .= "\n";
             $varset[] = 'line'.$i;
         }
+        $template->curvedata = $curves;
         $template->varsetlist = implode(',', $varset);
         $template->ylabel = $ylabel;
 
@@ -375,8 +382,6 @@ class jqplot {
         }
         // A json array content.
         $template->seriesdata = implode(',', $labelarr);
-
-        $plotid++;
 
         return $OUTPUT->render_from_template('local_aplplot/jqp_timecurve', $template);
     }

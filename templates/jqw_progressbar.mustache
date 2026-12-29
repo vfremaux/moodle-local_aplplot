@@ -15,18 +15,18 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_aplplot/jqwprogressbar
+    @template local_aplplot/jqw_progressbar
     @todo unify variable names with other jq templates
 
     Bar Chart rendering utility template with predefined options using JQWidgets
 
     Example context (json):
     {
-        "name": "Progress",
-        "value": "80%",
-        "width": "450px",
-        "height": "24px",
-        "template": "",
+        "name": "progress",
+        "value": "80",
+        "width": "450",
+        "height": "24",
+        "template": "primary",
         "animation": "5"
     }
 }}
@@ -35,7 +35,8 @@
 <div style="margin-top: 10px; overflow: hidden;" id="{{name}}" title="{{#str}}completionpercent, local_aplcore, {{value}} {{/str}}"></div>
 <!-- /local_aplplot/jqw_progressbar -->
 {{#js}}
-$(document).ready(function () {
+/* global $ */
+$(document).ready(function() {
     $("#{{name}}").jqxProgressBar({
         width: "{{width}}",
         height: "{{height}}",

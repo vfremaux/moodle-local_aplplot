@@ -22,21 +22,38 @@
 
     Example context (json):
     {
-        "id": "564567656",
+        "id": "chart564567656",
         "width": "450",
         "height": "350",
         "desc": "",
         "name": "A bar graph",
         "barsize": "20",
-        "pointer": [{
-            "size": "10%",
-            "color": "#000000",
-            "opacity": "100",
-            "value":"50",
-            "label": "Pointer"
-        }],
+        "ranges": "{startValue: 0, endValue: 100, color: '#e0e0e0', opacity: 1}",
+        "pointer": [
+            {
+                "size": "10",
+                "color": "#000000",
+                "value": "50",
+                "label": "Pointer"
+            }
+        ],
+        "target": [
+            {
+                "size": "80",
+                "color": "#000000",
+                "value": "75",
+                "label": "Target"
+            }
+        ],
+        "ticks": [
+            {
+                "position": "both",
+                "interval": 50,
+                "size": 10
+            }
+        ],
         "tickslabelformat": "",
-        "tooltip": "Tooltip"
+        "tooltip": "true"
     }
 }}
 <!-- local_aplplot/jqw_bulletchart has_js -->
@@ -44,7 +61,8 @@
 <!-- /local_aplplot/jqw_bulletchart -->
 
 {{#js}}
-$(document).ready(function () {
+/* global $ */
+$(document).ready(function() {
     $("#jqwBulletChart{{id}}").jqxBulletChart({
         width: "{{width}}",
         height: "{{height}}",
@@ -69,7 +87,7 @@ $(document).ready(function () {
         target: {
             value: {{value}},
             label: "{{label}}",
-            size: {{size}}%,
+            size: "{{size}}%",
             color: "{{color}}"
         },
         {{/target}}
@@ -79,10 +97,10 @@ $(document).ready(function () {
             position: "{{position}}",
             interval: {{interval}},
             size: {{size}}
-        }
+        },
         {{/ticks}}
 
-        labelsFormat: "{{ticklabelformat}}",
+        labelsFormat: "{{tickslabelformat}}",
         showTooltip: {{tooltip}}
     });
 });

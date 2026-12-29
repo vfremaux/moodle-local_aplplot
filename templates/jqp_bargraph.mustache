@@ -15,24 +15,25 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_aplplot/chart
+    @template local_aplplot/jqp_bargraph
 
     Chart rendering.
 
     Example context (json):
     {
-        "htmlid": "2134234",
-        "width":"800",
+        "htmlid": "graph453215",
+        "plotid": "1",
+        "width": "800",
         "height": "450",
-        "direction": "horiz",
+        "direction": "horizontal",
         "xmax": 100,
         "xmin": 0,
         "xlabel": "Quantity",
         "xunit": "",
         "seriename": "Some Data",
         "title": "Graph title",
-        "graphdata": "",
-        "ticksdata": ""
+        "graphdata": "var graphdata = [10, 20, 30];",
+        "ticksdata": "var ticksgraph453215 = [\"A\", \"B\", \"C\"];"
     }
 }}
 <!-- local_aplplot/jqp_bargraph -->
@@ -40,13 +41,14 @@
 <!-- /local_aplplot/jqp_bargraph -->
 
 {{#js}}
-$(document).ready(function () {
+/* global $ */
+$(document).ready(function() {
 
     {{{graphdata}}}
 
     {{{ticksdata}}}
 
-    plot{{plotid}} = $.jqplot(
+    window.plot{{plotid}} = $.jqplot(
         '{{htmlid}}',
         [graphdata],
         {
@@ -65,21 +67,21 @@ $(document).ready(function () {
                 },
                 shadowAngle: 135
             },
-            series:[{
-                label:'{{seriename}}'
+            series: [{
+                label: '{{seriename}}'
             }],
             highlighter: {
                 show: false,
             },
-            axesDefaults:{
+            axesDefaults: {
                 useSeriesColor: false,
                 syncTicks: true
             },
-            axes:{
-                xaxis:{
+            axes: {
+                xaxis: {
                     label: '{{xlabel}}',
                     min: {{xmin}},
-                    max: {{xmax'}},
+                    max: {{xmax}},
                     tickOptions: {
                         formatString: '%d {{xunit}}'
                     }
