@@ -15,35 +15,42 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_aplplot/jqxlabelledgraph
+    @template local_aplplot/jqp_labelledgraph
 
     A Generic graph using JQPlot.
 
     Example context (json):
     {
-        "htmlid": "453215",
-        "width":"800",
-        "height": "450",
+        "htmlid": "graph",
         "plotid": "1",
-        "addstyle": "",
-        "hasticks": true,
-        "ticksvalues": "1,2,3,4,5",
-        "varsetlist": ""
+        "width": "800",
+        "height": "450",
+        "title": "Graph title",
+        "rawline": "var datagraph = [['10', '20', 'Point 1']];",
+        "xlabel": "Duration",
+        "xmin": 0,
+        "xmax": 100,
+        "xunit": "",
+        "ylabel": "Quantity",
+        "ymin": 0,
+        "ymax": 100,
+        "yunit": ""
     }
 }}
 <!-- local_aplplot/jqp_labelledgraph has_js-->
 <div id="{{htmlid}}" class="aplplot-jqmap" style="width:{{width}}px; height:{{height}}px;margin-left:auto;margin-right:auto"></div>
 <!-- /local_aplplot/jqp_labelledgraph has_js-->
 {{#js}}
-$(document).ready(function () {
+/* global $ */
+$(document).ready(function() {
 
     {{{rawline}}}
 
-    plot{{plotid}} = $.jqplot(
+    window.plot{{plotid}} = $.jqplot(
         '{{htmlid}}',
-        [data_{{htmlid}}], {
+        [data{{htmlid}}], {
             title: '{{title}}',
-            seriesDefaults:{
+            seriesDefaults: {
                 renderer: $.jqplot.LineRenderer,
                 showLine: false,
                 showMarker: true,
@@ -59,11 +66,11 @@ $(document).ready(function () {
                     label: '{{xlabel}}',
                     min: {{xmin}},
                     max: {{xmax}},
-                    tickOptions:{
+                    tickOptions: {
                         formatString: '%d {{xunit}}'
                     }
                 },
-                yaxis:{
+                yaxis: {
                     label: '{{ylabel}}',
                     min: {{ymin}},
                     max: {{ymax}},

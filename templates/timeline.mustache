@@ -24,10 +24,10 @@
         "htmlid": "564567656",
         "width": "450",
         "height": "350",
-        "showlowerband": false,
-        "lowerbandunit": "",
-        "upperbandunit": "",
-        "xmlurl": "<url to data>"
+        "showlowerband": true,
+        "lowerbandunit": "MONTH",
+        "upperbandunit": "DAY",
+        "xmlurl": "https://example.com/moodle/data.xml"
     }
 }}
 <!-- local_aplplot/timeline -->
@@ -35,53 +35,36 @@
 <!-- /local_aplplot/timeline -->
 
 {{#js}}
-$(document).ready(function () {
-    var tl{{htmlid}};
-    function timeline_initialize_{{htmlid}}() {
-
-       // create bands
-       var eventSource = new Timeline.DefaultEventSource();
-       var bandInfos = [
-            Timeline.createBandInfo({
-                 eventSource:    eventSource,
-                 width:          \"70%\",
-                 intervalUnit:   Timeline.DateTime.{{upperbandunit}},
-                 intervalPixels: 100
-            }),
-
-            {{#showlowerband}}
-            Timeline.createBandInfo({
-                 eventSource:    eventSource,
-                 width:          "30%",
-                 intervalUnit:   Timeline.DateTime.{{lowerbandunit}},
-                 intervalPixels: 200
-            })
-            {{/showlowerband}}
-
-        ];
-
+/* global $, Timeline */
+$(document).ready(function() {
+    // Create bands.
+    var eventSource = new Timeline.DefaultEventSource();
+    var bandInfos = [
+        Timeline.createBandInfo({
+            eventSource: eventSource,
+            width: "70%",
+            intervalUnit: Timeline.DateTime.{{upperbandunit}},
+            intervalPixels: 100
+        }),
         {{#showlowerband}}
-        bandInfos[1].syncWith = 0;
-        bandInfos[1].highlight = true;
+        Timeline.createBandInfo({
+            eventSource: eventSource,
+            width: "30%",
+            intervalUnit: Timeline.DateTime.{{lowerbandunit}},
+            intervalPixels: 200
+        })
         {{/showlowerband}}
+    ];
 
-        tl{{htmlid}} = Timeline.create(document.getElementById("timeline_{{htmlid}}"), bandInfos);
-        Timeline.loadXML("{{{xmlurl}}}", function(xml, url) {
-            eventSource.loadXML(xml, url);
-        });
-    }
-
-    var resizeTimerID = null;
-    function onResize() {
-        if (resizeTimerID == null) {
-            resizeTimerID = window.setTimeout(function() {
-                resizeTimerID = null;
-                tl{{htmlid}}.layout();
-            }, 500);
-        }
-    }
+    {{#showlowerband}}
+    bandInfos[1].syncWith = 0;
+    bandInfos[1].highlight = true;
+    {{/showlowerband}}
 
     // Do initialize this timeline.
-    timeline_initialize_{{htmlid}}();
+    Timeline.create(document.getElementById("timeline_{{htmlid}}"), bandInfos);
+    Timeline.loadXML("{{{xmlurl}}}", function(xml, url) {
+        eventSource.loadXML(xml, url);
+    });
 });
 {{/js}}

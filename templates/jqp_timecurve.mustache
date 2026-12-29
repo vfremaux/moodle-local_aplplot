@@ -22,39 +22,41 @@
 
     Example context (json):
     {
-        "htmlid": "564567656",
+        "htmlid": "graph453215",
+        "plotid": "1",
         "width": "800",
         "height": "350",
         "title": "A timeline graph",
-        "curvedata": "{}",
-        "varsetlist": "",
-        "xlabel": "",
-        "seriesdata": ""
+        "curvedata": "var line1 = [['2026-12-01', 10], ['2026-12-08', 20]];",
+        "varsetlist": "line1",
+        "ylabel": "Quantity",
+        "seriesdata": "{label: 'Users', lineWidth: 2, color: '#808080', showMarker: true}"
     }
 }}
 <!-- local_aplplot/jqp_timecurve -->
 <div id="timeBars{{htmlid}}" class="aplplot-jqp-timecurve" style="width:{{width}}px; height:{{height}}px;margin-left:auto;margin-right:auto"></div>
 <!-- /local_aplplot/jqp_timecurve -->
 {{#js}}
-$(document).ready(function () {
+/* global $ */
+$(document).ready(function() {
     {{{curvedata}}}
 
     $.jqplot.config.enablePlugins = true;
 
-    plot{{plotid}} = $.jqplot(
+    window.plot{{plotid}} = $.jqplot(
         'timeBars{{htmlid}}',
         [{{{varsetlist}}}],
         {
             title: '{{title}}',
-            seriesDefaults:{
-                renderer:$.jqplot.BarRenderer,
-                rendererOptions:{
-                    barDirection:'vertical',
+            seriesDefaults: {
+                renderer: $.jqplot.BarRenderer,
+                rendererOptions: {
+                    barDirection: 'vertical',
                     barWidth: 10,
                     barPadding: 6,
-                    barMargin:15
+                    barMargin: 15
                 },
-                shadowAngle:135
+                shadowAngle: 135
             },
             cursor: {
                 show: false
@@ -63,22 +65,22 @@ $(document).ready(function () {
                 xaxis: {
                     renderer: $.jqplot.DateAxisRenderer,
                     tickRenderer: $.jqplot.CanvasAxisTickRenderer,
-                    tickOptions:{
-                        formatString:'%d/%m/%y',
+                    tickOptions: {
+                        formatString: '%d/%m/%y',
                         angle: -45,
                         fontSize: '8pt'
                     },
-                    tickInterval:'1 week'
+                    tickInterval: '1 week'
                 },
                 yaxis: {
-                    autoscale:true,
-                    tickOptions:{
-                        formatString:'%d'
+                    autoscale: true,
+                    tickOptions: {
+                        formatString: '%d'
                     },
-                    label:'{{options.ylabel}}'
+                    label: '{{ylabel}}'
                 }
             },
-            series:[
+            series: [
                 {{{seriesdata}}}
             ]
         }

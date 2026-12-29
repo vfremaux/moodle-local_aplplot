@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_aplplot/jqxswitchbutton
+    @template local_aplplot/jqw_switchbutton
     @todo unify variable names with other jq templates
 
     A switch buttons with 2 states using JQuery Widgets.
@@ -23,11 +23,11 @@
     Example context (json):
     {
         "name": "myswitch",
-        "width": "450px",
-        "height": "80px",
-        "initial": "0",
-        "onchecked": "",
-        "onunchecked": ""
+        "width": "450",
+        "height": "80",
+        "initial": "false",
+        "onchecked": "event.stopPropagation();",
+        "onunchecked": "event.stopPropagation();"
     }
 }}
 
@@ -36,7 +36,8 @@
 <!-- /local_aplplot/jqw_switchbutton -->
 
 {{#js}}
-$(document).ready(function () {
+/* global $ */
+$(document).ready(function() {
     $('#{{name}}').jqxSwitchButton({
         height: {{height}},
         width: {{width}},
@@ -44,11 +45,11 @@ $(document).ready(function () {
     });
 
     $('#{{name}}').on('checked', function(event) {
-        {{onchecked}}
+        {{{onchecked}}}
     });
 
-    $('#{{name}}').on('unchecked', function (event) {
-        {{onunchecked}}
+    $('#{{name}}').on('unchecked', function(event) {
+        {{{onunchecked}}}
     });
 });
 {{/js}}
