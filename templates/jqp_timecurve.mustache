@@ -23,12 +23,13 @@
     Example context (json):
     {
         "htmlid": "564567656",
+        "plotid": "1",
         "width": "800",
         "height": "350",
         "title": "A timeline graph",
         "curvedata": "{}",
         "varsetlist": "",
-        "xlabel": "",
+        "ylabel": "Quantity",
         "seriesdata": ""
     }
 }}
@@ -75,7 +76,7 @@ $(document).ready(function () {
                     tickOptions:{
                         formatString:'%d'
                     },
-                    label:'{{options.ylabel}}'
+                    label:'{{ylabel}}'
                 }
             },
             series:[

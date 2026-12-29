@@ -192,7 +192,6 @@ class googlemaps {
      * @param arrayref $errors filled with google errors
      */
     public static function get_geolocation($region, $address, $postalcode, $city, &$errors) {
-
         $config = get_config('local_aplplot');
 
         $locationurlstring = 'region='.$region.'&address='.urlencode($address).','.urlencode($postalcode.' '.$city);
@@ -205,6 +204,7 @@ class googlemaps {
         $querystring = 'key='.$config->googlemapsapikey.'&'.$locationurlstring;
 
         // Initialize with the target URL.
+        $options = [];
         $curl = new curl($options);
 
         $curl->setopt('CURLOPT_TIMEOUT', 300);
@@ -219,7 +219,7 @@ class googlemaps {
         $rawresponse = $curl->get($uri.'?'.$querystring);
 
         if ($rawresponse === false) {
-            $errors[] = $curl->get_errno() .':'. $curl->get_error($ch);
+            $errors[] = $curl->get_errno() .':'. $curl->get_error();
             return false;
         }
 
