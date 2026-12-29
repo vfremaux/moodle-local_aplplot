@@ -26,8 +26,8 @@
         "width": "450",
         "height": "80",
         "initial": "false",
-        "onchecked": "",
-        "onunchecked": ""
+        "onchecked": "event.stopPropagation();",
+        "onunchecked": "event.stopPropagation();"
     }
 }}
 
@@ -44,11 +44,11 @@ $(document).ready(function() {
         checked: {{initial}}
     });
 
-    $('#{{name}}').on('checked', function() {
+    $('#{{name}}').on('checked', function(event) {
         {{{onchecked}}}
     });
 
-    $('#{{name}}').on('unchecked', function() {
+    $('#{{name}}').on('unchecked', function(event) {
         {{{onunchecked}}}
     });
 });

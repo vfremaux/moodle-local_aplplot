@@ -21,12 +21,12 @@
 
     Example context (json):
     {
-        "htmlid": "graph453215",
+        "htmlid": "graph",
         "plotid": "1",
         "width": "800",
         "height": "450",
         "title": "Graph title",
-        "rawline": "var data_graph453215 = [['10', '20', 'Point 1']];",
+        "rawline": "var datagraph = [['10', '20', 'Point 1']];",
         "xlabel": "Duration",
         "xmin": 0,
         "xmax": 100,
@@ -48,7 +48,7 @@ $(document).ready(function() {
 
     window.plot{{plotid}} = $.jqplot(
         '{{htmlid}}',
-        [data_{{htmlid}}], {
+        [data{{htmlid}}], {
             title: '{{title}}',
             seriesDefaults: {
                 renderer: $.jqplot.LineRenderer,
