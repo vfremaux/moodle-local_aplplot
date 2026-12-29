@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_aplcore/googlemapform
+    @template local_aplplot/googlemapform
 
     Example context (json):
     {
@@ -29,8 +29,8 @@
         "height": "350"
     }
 }}
-<!-- local_aplcore/googlemapform -->
-<form action="/local/vflibs/googlemap.php" name="framesend" method="POST" target="mapframe_{{htmlid}}">
+<!-- local_aplplot/googlemapform -->
+<form action="{{config.wwwroot}}/local/aplplot/googlemap.php" name="framesend" method="POST" target="mapframe_{{htmlid}}">
 <input type="hidden" name="id" value="{{courseid}}">
 <input type="hidden" name="lat" value="{{lat}}">
 <input type="hidden" name="lng" value="{{lng}}">
@@ -47,4 +47,4 @@
     height="{{height}}"
     onload="document.forms['framesend'].submit()">
 </iframe>
-<!-- /local_aplcore/googlemapforms -->
+<!-- /local_aplplot/googlemapform -->
