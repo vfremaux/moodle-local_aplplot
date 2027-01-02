@@ -233,13 +233,13 @@ jobs:
         run: exit 1
 
   update-badge-405:
-    needs: test_405
+    needs: test_405_working
     if: always()
     runs-on: ubuntu-22.04
     steps:
-      - name: Update status badge MOODLE_405_STABLE
+      - name: Update status badge MOODLE_405_WORKING
         run: |
-          if [ "${{ needs.test_405.result }}" == "success" ]; then
+          if [ "${{ needs.test_405_working.result }}" == "success" ]; then
             COLOR="brightgreen"
             MESSAGE="passing"
           else
@@ -247,9 +247,9 @@ jobs:
             MESSAGE="failing"
           fi
 
-          CONTENT=$(jq -n --arg lbl "MOODLE_405_STABLE" --arg message "$MESSAGE" --arg color "$COLOR" '{"schemaVersion": 1, "label": $lbl, "message": $message, "color": $color}')
+          CONTENT=$(jq -n --arg lbl "MOODLE_405_WORKING" --arg message "$MESSAGE" --arg color "$COLOR" '{"schemaVersion": 1, "label": $lbl, "message": $message, "color": $color}')
 
-          PAYLOAD=$(jq -n --arg filename "status-${{ env.PLUGIN_NAME }}-MOODLE_405_STABLE.json" --arg content "$CONTENT" '{"files": {($filename): {"content": $content}}}')
+          PAYLOAD=$(jq -n --arg filename "status-${{ env.PLUGIN_NAME }}-MOODLE_405_WORKING.json" --arg content "$CONTENT" '{"files": {($filename): {"content": $content}}}')
 
           curl -s -X PATCH -H "Authorization: token ${{ secrets.GIST_CI }}" -H "Content-Type: application/json" https://api.github.com/gists/${{ env.GIST_ID }} -d "$PAYLOAD"
 

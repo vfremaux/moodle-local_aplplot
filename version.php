@@ -33,9 +33,9 @@ $plugin->version  = 2026060800;   // The (date) version of this plugin.
 $plugin->requires = 2022112801;   // Requires this Moodle version.
 $plugin->component = 'local_aplplot';
 $plugin->release = '4.5.0 (Build 2026060800)';   // Release.
-$plugin->maturity = MATURITY_RC;
+$plugin->maturity = MATURITY_STABLE;
 $plugin->supported = [403, 405];
 
 // Non moodle attributes.
-$plugin->codeincrement = '4.5.0006';
+$plugin->codeincrement = '4.5.0007';
 $plugin->privacy = 'public';
